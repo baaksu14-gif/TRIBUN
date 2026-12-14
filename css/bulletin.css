@@ -1,5 +1,116 @@
 ﻿/* TRİBÜN — bulletin.css
  * Üst bülten çubuğu ve bülten dialog stilleri
- * İleride geliştirilmek üzere modüler stil dosyası.
  */
 
+.bulletin-bar {
+  max-width: 1080px;
+  margin: 0.25rem auto 1.25rem;
+  padding: 0.9rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, rgba(15, 32, 54, 0.85), rgba(8, 19, 34, 0.95));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.bulletin-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 78px;
+}
+
+.bulletin-label strong {
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bulletin-label time {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.bulletin-current {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.bulletin-meta {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.bulletin-crop {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bulletin-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bulletin-controls button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bulletin-controls button:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bulletin-controls button#bulletin-open {
+  border-color: var(--border);
+  background: rgba(15, 32, 54, 0.9);
+  color: var(--accent);
+}
+
+.bulletin-controls svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bulletin-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 640px) {
+  .bulletin-bar {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
