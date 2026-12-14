@@ -1,0 +1,87 @@
+﻿<!-- ==================== DERBİ ==================== -->
+    <section id="derbi" aria-labelledby="derby-title" hidden>
+      <a class="derby-back" href="#maclar">← Maçlar</a>
+      <div class="derby-cover">
+        <div>
+          <p>Süper Lig · Maç önü</p>
+          <h1 id="derby-title">Beşiktaş <span>–</span> Galatasaray</h1>
+          <p><time datetime="2026-11-30T21:00:00+03:00">30 Kasım Pazartesi · 21.00 TSİ</time></p>
+          <p>Tüpraş Stadyumu</p>
+        </div>
+      </div>
+      <section class="derby-panel" aria-labelledby="derby-stats">
+        <h2 id="derby-stats">Derbi öncesi istatistikler</h2>
+        <table class="derby-table">
+          <caption>2026/27 Süper Lig · İki takımın ilk 12 maçı</caption>
+          <thead>
+            <tr>
+              <th scope="col">İstatistik</th>
+              <th scope="col">Beşiktaş</th>
+              <th scope="col">Galatasaray</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Puan</th><td>25</td><td>31</td></tr>
+            <tr><th scope="row">Galibiyet</th><td>8</td><td>10</td></tr>
+            <tr><th scope="row">Beraberlik</th><td>1</td><td>1</td></tr>
+            <tr><th scope="row">Mağlubiyet</th><td>3</td><td>1</td></tr>
+            <tr><th scope="row">Atılan gol</th><td>27</td><td>29</td></tr>
+            <tr><th scope="row">Yenilen gol</th><td>14</td><td>16</td></tr>
+          </tbody>
+        </table>
+        <a class="derby-source" href="https://www.tff.org/Default.aspx?pageID=198">TFF · Fikstür ve puan durumu ↗</a>
+      </section>
+      <div class="derby-predictions">
+        <section class="derby-panel" aria-labelledby="derby-ai">
+          <h2 id="derby-ai">Yapay zekâ tahmini</h2>
+          <p>Beşiktaş modelde az farkla önde. Galatasaray ligde daha fazla maç kazanıp daha çok gol attı. Beşiktaş’ın daha az gol yemesi ve modelin saha avantajı varsayımı dengeyi ev sahibine çeviriyor.</p>
+          <div class="derby-chart">
+            <div class="derby-pie" style="--first:43%;--second:65%" aria-hidden="true"></div>
+            <ul class="derby-legend">
+              <li class="derby-home"><span>Beşiktaş</span><strong>%43</strong></li>
+              <li class="derby-draw"><span>Beraberlik</span><strong>%22</strong></li>
+              <li class="derby-away"><span>Galatasaray</span><strong>%35</strong></li>
+            </ul>
+          </div>
+          <details class="derby-method">
+            <summary>Bu tahmin nasıl hesaplandı?</summary>
+            <p>İlk 12 lig maçındaki gol ortalamaları kullanıldı. Her takım için kendi attığı ve rakibinin yediği gol ortalaması eşit ağırlıkla alındı. Bu değerler ev sahibi için %6 artırıldı, deplasman takımı için %6 azaltıldı. Üç sonuç Poisson modeliyle hesaplandı. %6 model varsayımıdır. Kadrolar, sakatlıklar ve son maç formu hesaba katılmadı.</p>
+          </details>
+        </section>
+        <section class="derby-panel" aria-labelledby="derby-fans">
+          <h2 id="derby-fans">Taraftar tahmini</h2>
+          <p id="derby-vote-count" role="status">Taraftar oyları yükleniyor…</p>
+          <div class="derby-chart">
+            <div class="derby-pie derby-empty" id="derby-vote-pie" aria-hidden="true"></div>
+            <ul class="derby-legend">
+              <li class="derby-home"><span>Beşiktaş</span><strong data-vote-percent="home">—</strong></li>
+              <li class="derby-draw"><span>Beraberlik</span><strong data-vote-percent="draw">—</strong></li>
+              <li class="derby-away"><span>Galatasaray</span><strong data-vote-percent="away">—</strong></li>
+            </ul>
+          </div>
+          <fieldset id="derby-vote-buttons" class="derby-vote-buttons" disabled>
+            <legend>Sence maç nasıl biter?</legend>
+            <button type="button" data-derby-vote="home" aria-pressed="false">Beşiktaş</button>
+            <button type="button" data-derby-vote="draw" aria-pressed="false">Beraberlik</button>
+            <button type="button" data-derby-vote="away" aria-pressed="false">Galatasaray</button>
+          </fieldset>
+          <p class="derby-feedback" id="derby-vote-feedback" role="status">Oyunu maç başlayana kadar değiştirebilirsin.</p>
+        </section>
+      </div>
+      <section class="derby-panel" aria-labelledby="derby-chat">
+        <h2 id="derby-chat">Tribünün sesi</h2>
+        <p>Skor tahminini veya maçla ilgili düşünceni paylaş.</p>
+        <form id="derby-post-form">
+          <fieldset id="derby-post-fields" disabled>
+            <label for="derby-nickname">Takma ad <span>(isteğe bağlı)</span></label>
+            <input id="derby-nickname" name="nickname" maxlength="24" placeholder="Taraftar" autocomplete="off">
+            <label for="derby-comment">Yorumun</label>
+            <textarea id="derby-comment" name="body" maxlength="280" rows="3" required></textarea>
+            <div class="derby-compose"><span id="derby-count">0 / 280</span><button type="submit">Paylaş</button></div>
+          </fieldset>
+          <p class="derby-feedback" id="derby-post-feedback" role="status"></p>
+        </form>
+        <button type="button" id="derby-refresh">Oyları ve yorumları yenile</button>
+        <ol id="derby-posts" class="derby-posts" aria-label="Taraftar yorumları"></ol>
+      </section>
+    </section>

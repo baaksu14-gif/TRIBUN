@@ -1,0 +1,66 @@
+﻿<!-- ==================== MAÇLAR ==================== -->
+    <section id="maclar" class="match-center center-page" aria-labelledby="center-title" hidden>
+      <div class="center-intro">
+        <h1 id="center-title">Maçlar</h1>
+        <p>Maçlar, puan durumu, liderler ve güncel gelişmeler.</p>
+      </div>
+      <div id="center-live-scores"></div>
+      <div class="center-competitions" role="group" aria-label="Turnuva seçimi">
+        <button type="button" data-center-league="all" aria-pressed="true">Tüm ligler</button>
+      </div>
+      <p class="center-data-caption" id="center-live-caption" role="status"></p>
+      <section class="center-feature" id="center-feature" tabindex="0" aria-label="Kaydırılabilir maç kartları"></section>
+      <div class="center-feature-controls" id="center-feature-controls" hidden>
+        <button type="button" id="center-score-prev" aria-controls="center-feature">Önceki</button>
+        <span id="center-score-position" aria-live="polite"></span>
+        <button type="button" id="center-score-next" aria-controls="center-feature">Sonraki</button>
+      </div>
+      <section class="center-panel" id="center-standings" aria-labelledby="center-standings-title">
+        <div class="center-panel-heading">
+          <h2 id="center-standings-title">Puan Durumu</h2>
+          <a id="center-table-source" hidden></a>
+        </div>
+        <p class="center-data-caption" id="center-table-caption" role="status"></p>
+        <div id="center-table-groups"></div>
+        <template id="center-table-template">
+          <table class="center-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Takım</th>
+                <th scope="col" abbr="Oynanan">O</th>
+                <th scope="col" abbr="Galibiyet">G</th>
+                <th scope="col" abbr="Beraberlik">B</th>
+                <th scope="col" abbr="Mağlubiyet">M</th>
+                <th scope="col" abbr="Averaj">AV</th>
+                <th scope="col" abbr="Puan">P</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </template>
+      </section>
+      <div class="center-leaders" id="center-leaders" aria-label="Gol ve asist krallığı"></div>
+      <section class="center-panel" id="center-fixtures" aria-labelledby="center-fixtures-title" data-original-language>
+        <div class="center-panel-heading">
+          <h2 id="center-fixtures-title">Gelecek maçlar</h2>
+          <a id="center-fixtures-source" hidden>FotMob</a>
+        </div>
+        <p class="center-data-caption" id="center-fixtures-status" role="status"></p>
+        <div id="center-fixture-days"></div>
+        <button class="center-data-more" id="center-fixtures-more" type="button" aria-controls="center-fixture-days" hidden></button>
+      </section>
+      <section class="center-latest" aria-labelledby="center-news-heading">
+        <div class="center-section-heading">
+          <h2 id="center-news-heading">Güncel Haberler</h2>
+          <a href="#haberler">Tümü <span aria-hidden="true">›</span></a>
+        </div>
+        <div id="center-news"></div>
+      </section>
+      <details class="center-more" id="center-all-matches">
+        <summary>Canlı skorlar, fikstür ve sonuçlar</summary>
+        <p class="muted" id="daily-updated">Yaklaşan maçların fikstürü</p>
+        <div class="filters" id="leagues" aria-label="Yaklaşan maç ligleri"></div>
+        <div id="scoreboard"></div>
+      </details>
+    </section>

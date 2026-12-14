@@ -1,0 +1,274 @@
+﻿/* TRİBÜN — style.css
+ * Ana tema, renk değişkenleri, tipografi ve genel yerleşim
+ */
+
+:root {
+  --bg: #06101e;
+  --bg-elevated: #0d1b2e;
+  --bg-card: #12233a;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-warm: #f59e0b;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(6, 16, 30, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin-right: auto;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+header button {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.language-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.language-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #06101e;
+  font-weight: 700;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 5.5rem;
+}
+
+.center-intro h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.center-intro p,
+.muted {
+  color: var(--text-muted);
+  margin-top: 0;
+}
+
+.night-jumps,
+.center-competitions,
+.rank-switch,
+.live-scores-filters,
+.basketball-views,
+.basketball-leagues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.night-jumps a,
+.rank-switch button,
+.live-scores-filters button,
+.basketball-views button,
+.basketball-leagues button,
+.center-competitions button {
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.night-jumps a[aria-current="location"],
+button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #06101e;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.center-panel,
+.live-scores,
+.derby-panel,
+.basketball-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+}
+
+.stadium-feature {
+  margin: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.stadium-feature-link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stadium-overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem;
+}
+
+.stadium-feature figcaption {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rank-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  margin: 0.75rem 0;
+  color: var(--text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th[scope="row"] {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+}
+
+.main-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(6, 16, 30, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 0.6rem 0.5rem;
+}
+
+.main-navigation a {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+}
+
+.main-navigation a.active,
+.main-navigation a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+dialog {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 560px;
+  width: calc(100% - 2rem);
+  padding: 1.25rem;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}

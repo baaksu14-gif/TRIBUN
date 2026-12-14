@@ -1,0 +1,37 @@
+﻿<!-- ==================== BASKETBOL ==================== -->
+    <section id="basketbol" class="center-page" aria-labelledby="basketball-title" hidden>
+      <div class="center-intro"><h1 id="basketball-title">Basketbol</h1></div>
+      <div class="basketball-views" role="group" aria-label="Basketbol bölümleri">
+        <button type="button" data-basketball-view="live" aria-pressed="true">Canlı Skorlar</button>
+        <button type="button" data-basketball-view="standings" aria-pressed="false">Puan Durumu</button>
+        <button type="button" data-basketball-view="results" aria-pressed="false">Sonuçlar</button>
+        <button type="button" data-basketball-view="fixtures" aria-pressed="false">Fikstür</button>
+        <button type="button" data-basketball-view="news" aria-pressed="false">Haberler</button>
+      </div>
+      <section id="basketball-live" class="basketball-panel" aria-label="Canlı Skorlar">
+        <p id="basketball-live-status" class="basketball-status" role="status">Canlı skorlar yükleniyor…</p>
+        <div id="basketball-live-games"></div>
+      </section>
+      <div id="basketball-matches" hidden>
+        <div class="basketball-leagues" role="group" aria-label="Basketbol ligleri">
+          <button type="button" data-basketball-league="bsl" aria-pressed="true">Basketbol Süper Ligi</button>
+          <button type="button" data-basketball-league="euroleague" aria-pressed="false">EuroLeague</button>
+          <button type="button" data-basketball-league="nba" aria-pressed="false">NBA</button>
+        </div>
+        <div class="basketball-panel">
+          <div class="basketball-panel-heading">
+            <h2 id="basketball-league-title">Basketbol Süper Ligi</h2>
+            <span id="basketball-timezone" hidden>Saatler TSİ</span>
+          </div>
+          <p id="basketball-status" class="basketball-status" role="status"></p>
+          <div id="basketball-standings" class="basketball-standings" hidden></div>
+          <div id="basketball-games"></div>
+          <button type="button" id="basketball-more" hidden>Daha fazla göster</button>
+          <div class="basketball-panel-footer">
+            <button type="button" id="basketball-retry" hidden>Yeniden dene</button>
+            <a id="basketball-source" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+        </div>
+      </div>
+      <div id="basketball-news" class="center-card-list" hidden></div>
+    </section>

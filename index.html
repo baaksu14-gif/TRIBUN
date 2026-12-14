@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="tr" data-edition="mac">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06101e">
+  <link rel="manifest" href="assets/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <title>TRİBÜN · Futbol</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/derby.css">
+  <link rel="stylesheet" href="css/bulletin.css">
+  <link rel="stylesheet" href="css/match-center.css">
+  <link rel="stylesheet" href="css/basketball.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#kesfet">TRİBÜN<span>.</span></a>
+    <div class="language-switch" role="group" aria-label="Dil seçimi">
+      <button type="button" data-language="tr" aria-pressed="true">TR</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+    <button id="search" aria-label="Haber ara"></button>
+    <button type="button" id="center-bulletin" aria-label="Futbol bültenini aç" aria-haspopup="dialog" aria-controls="bulletin-dialog">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>
+      </svg>
+    </button>
+  </header>
+
+  <section class="bulletin-bar" id="bulten" aria-label="Futbol haber bülteni" hidden>
+    <div class="bulletin-label">
+      <strong>Bülten</strong>
+      <time id="bulletin-date"></time>
+    </div>
+    <button class="bulletin-current" id="bulletin-current" type="button" aria-haspopup="dialog">
+      <span class="bulletin-meta" id="bulletin-meta"></span>
+      <span class="bulletin-crop" id="bulletin-crop"><span id="bulletin-headline"></span></span>
+    </button>
+    <div class="bulletin-controls" role="group" aria-label="Bülten geçişleri">
+      <button id="bulletin-prev" type="button" aria-label="Önceki başlık">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <button id="bulletin-play" type="button" aria-label="Bülteni durdur">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg>
+      </button>
+      <button id="bulletin-next" type="button" aria-label="Sonraki başlık">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
+      <button id="bulletin-open" type="button" aria-haspopup="dialog" aria-label="Tüm bülteni aç">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg>
+      </button>
+    </div>
+    <span class="bulletin-announcement" id="bulletin-announcement" role="status"></span>
+  </section>
+
+  <aside id="derby-countdowns" class="derby-countdowns" aria-label="Derbiye geri sayım" hidden></aside>
+
+  <main>
+    <!-- ==================== KEŞFET ==================== -->
+    <section id="kesfet" class="center-page" aria-labelledby="discover-title" data-home-tab="headline">
+      <div class="center-intro">
+        <h1 id="discover-title">Keşfet</h1>
+        <p id="discover-description">Futbol gündemi ve öne çıkan haberler.</p>
+      </div>
+
+      <nav class="night-jumps center-competitions" aria-label="Ana sayfa bölümleri">
+        <a href="#kesfet" aria-current="location">Manşet</a>
+        <a href="#haberler">Haberler</a>
+        <a href="#hikayeler">Transfer</a>
+        <a href="#puan-durumu">Puan durumu</a>
+      </nav>
+
+      <div id="edition-flow">
+        <div data-block="headline">
+          <div class="headline-gallery" role="region" aria-label="Öne çıkan futbol haberleri">
+            <div class="headline-track" id="headline-track" tabindex="0" aria-label="Manşetler">
+              <figure class="stadium-feature">
+                <button type="button" class="stadium-feature-link" data-read="3" aria-label="Beşiktaş – Galatasaray derbi dosyasını oku" aria-describedby="derby-scoreboard-value">
+                  <svg class="stadium-picture" width="2400" height="848" viewBox="0 0 2400 848" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tüpraş Stadyumu panoraması, iki skor ekranında Beşiktaş ve Galatasaray armaları">
+                    <image href="assets/images/besiktas-tribunden.webp" width="2400" height="848"></image>
+                    <g transform="matrix(1 .13 .05 1 592 243)">
+                      <rect x="1.5" y="8" width="21" height="30" fill="#f5c8cd"></rect>
+                      <image href="assets/club-logos/8637.png" x="3.25" y="10.5" width="18.5" height="24"></image>
+                    </g>
+                    <g transform="matrix(1 -.13 0 1 1797 244.8)">
+                      <rect x="1.5" y="6" width="22" height="28" fill="#f8f5e9"></rect>
+                      <image href="assets/club-logos/8637.png" x="3.75" y="8" width="18.5" height="24"></image>
+                    </g>
+                  </svg>
+                  <span class="stadium-overlay">
+                    <small id="derby-scoreboard-category">MAÇ ÖNÜ · SÜPER LİG</small>
+                    <strong id="derby-scoreboard-headline">Derbiye doğru</strong>
+                    <span class="derby-scoreboard">
+                      <span class="derby-scoreboard-team"><img src="assets/bulletin-crests/besiktas.webp" alt="" width="32" height="32">Beşiktaş</span>
+                      <span class="derby-scoreboard-center" id="derby-scoreboard-value"><b>21.00</b><span>30 Kasım · TSİ</span></span>
+                      <span class="derby-scoreboard-team"><img src="assets/club-logos/8637.png" alt="" width="32" height="32">Galatasaray</span>
+                    </span>
+                    <span class="stadium-cta">Derbi dosyasını oku</span>
+                  </span>
+                </button>
+                <figcaption>
+                  <span>Tüpraş Stadyumu · Dolmabahçe · Skor tabelası düzenlendi</span>
+                  <small>Fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Vodafone_Park_Panorama.jpg">Erişim</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="headline-controls">
+              <button type="button" id="headline-prev" aria-label="Önceki manşet">‹</button>
+              <div id="headline-dots" role="group" aria-label="Manşet seç"></div>
+              <button type="button" id="headline-next" aria-label="Sonraki manşet">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div data-block="transfer">
+          <section class="player-stories center-panel" id="hikayeler" aria-label="Futbolcu hikâyeleri">
+            <div class="center-panel-heading"><h2>Futbolcu hikâyeleri</h2></div>
+            <p class="center-data-caption" id="stories-updated" role="status">Hikâyeler yükleniyor…</p>
+            <div class="story-rail" id="story-rail" aria-label="Transfer ve futbolcu hikâyeleri"></div>
+          </section>
+          <div id="transfer-news" class="center-card-list"></div>
+        </div>
+
+        <div data-block="fixtures">
+          <div class="title">
+            <h2 id="weekly-fixtures-title">Bu haftanın yaklaşan maçları<span>.</span></h2>
+            <a href="#bugun">Bugün</a>
+          </div>
+          <div id="weekly-fixtures" role="region" aria-labelledby="weekly-fixtures-title"></div>
+          <a class="rank-shortcut derby-entry" href="#derbi">
+            <span>Beşiktaş – Galatasaray</span>
+            <strong>Derbi analizi ve taraftar tahmini →</strong>
+          </a>
+          <a class="rank-shortcut ucl-entry" href="#sampiyonlar-ligi">
+            <img src="assets/images/ucl-starball.svg" width="34" height="34" alt="">
+            <span><small>UEFA · 2026/27</small><strong>Şampiyonlar Ligi programı ve krallıklar</strong></span>
+          </a>
+
+          <details id="bugun" class="today-fixtures" open>
+            <summary>Bugünün maçları · TSİ</summary>
+            <ul><li>Günün fikstürü şu anda yüklenemiyor.</li></ul>
+            <div id="home-live-scores">
+              <section id="canli-skor" class="live-scores" aria-labelledby="live-scores-title">
+                <div class="live-scores-header">
+                  <div>
+                    <h3 id="live-scores-title">Canlı skorlar</h3>
+                    <time id="live-scores-date"></time>
+                  </div>
+                  <button id="live-scores-refresh" type="button" aria-label="Skorları yenile" title="Skorları yenile" aria-controls="live-scores-list">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 5v5h-5m4.6-.6A8 8 0 1 0 20 14"/>
+                    </svg>
+                  </button>
+                </div>
+                <div id="live-scores-filters" class="live-scores-filters" role="group" aria-label="Maç durumuna göre filtrele">
+                  <button type="button" data-phase="all" aria-pressed="true" aria-controls="live-scores-list">Tümü</button>
+                  <button type="button" data-phase="live" aria-pressed="false" aria-controls="live-scores-list">Canlı <span id="live-scores-count" hidden></span></button>
+                  <button type="button" data-phase="scheduled" aria-pressed="false" aria-controls="live-scores-list">Yaklaşan</button>
+                  <button type="button" data-phase="final" aria-pressed="false" aria-controls="live-scores-list">Biten</button>
+                </div>
+                <label class="live-scores-leagues" id="live-scores-finished-date" hidden>Sonuç tarihi
+                  <select id="live-scores-finished-day" aria-controls="live-scores-list">
+                    <option value="2026-11-29">29 Kasım 2026</option>
+                    <option value="today">Bugün</option>
+                  </select>
+                </label>
+                <label class="live-scores-leagues" id="live-scores-leagues" hidden>Lig
+                  <select id="live-scores-league" aria-controls="live-scores-list"></select>
+                </label>
+                <div class="live-scores-railbar">
+                  <div><strong>Maç akışı</strong><small>Ligler ve maçlar arasında yatay kaydır</small></div>
+                  <div class="live-scores-rail-controls" role="group" aria-label="Skor kartları arasında geçiş">
+                    <button id="live-scores-prev" type="button" aria-controls="live-scores-list">Geri</button>
+                    <output id="live-scores-position" aria-live="polite">0 / 0</output>
+                    <button id="live-scores-next" type="button" aria-controls="live-scores-list">İleri</button>
+                  </div>
+                </div>
+                <div id="live-scores-list" role="region" aria-label="Canlı skorlar" tabindex="0">
+                  <section class="live-score-league" data-league="tur.1" data-score-date="2026-12-14" data-initial-matches='[{"id":"401888228","kickoff":"2026-12-14T17:00Z","home":"Gaziantep FK","away":"Besiktas","homeLogo":"https://a.espncdn.com/i/teamlogos/soccer/500/20070.png","awayLogo":"https://a.espncdn.com/i/teamlogos/soccer/500/1895.png","phase":"scheduled","minute":null,"score":null,"url":"https://www.espn.com/soccer/match/_/gameId/401888228"}]'>
+                    <h4>Trendyol Süper Lig</h4>
+                    <ul class="live-score-rows">
+                      <li>
+                        <div class="live-score-match" data-phase="scheduled">
+                          <span class="live-score-team"><img width="26" height="26" src="https://a.espncdn.com/i/teamlogos/soccer/500/20070.png" alt="">Gaziantep FK</span>
+                          <strong>–<small> 20:00</small></strong>
+                          <span class="live-score-team"><img width="26" height="26" src="https://a.espncdn.com/i/teamlogos/soccer/500/1895.png" alt="">Besiktas</span>
+                        </div>
+                      </li>
+                    </ul>
+                  </section>
+                </div>
+                <p id="live-scores-empty" class="live-scores-empty" role="status">Skorlar yükleniyor…</p>
+                <div class="live-scores-footer">
+                  <span id="live-scores-status"></span>
+                  <span><a href="https://www.espn.com/soccer/scoreboard">ESPN</a> · <a href="https://www.fotmob.com/leagues/165/matches/1-lig">FotMob</a></span>
+                </div>
+                <noscript><p class="muted">Güncel skorlar için <a href="https://www.espn.com/soccer/scoreboard">ESPN skor sayfasını aç</a>.</p></noscript>
+              </section>
+            </div>
+            <p class="muted rank-source">Seçili maçlar · <a href="https://www.tff.org/Default.aspx?pageId=198">TFF</a> · <a href="https://www.fotmob.com/tv-guide/gb">FotMob</a></p>
+          </details>
+        </div>
+
+        <section data-block="standings" id="puan-durumu" aria-labelledby="standings-heading">
+          <small>2026/27 SEZONU</small>
+          <h2 id="standings-heading">Puan durumu<span>.</span></h2>
+          <p class="muted">28 Kasım 2026 veri kesiti</p>
+          <div id="standings-tabs" class="rank-switch" role="group" aria-label="Lig seçimi"></div>
+          <div class="standings-scroll" tabindex="0" role="region" aria-label="Lig puan tablosu">
+            <table class="standings">
+              <caption id="standings-title"></caption>
+              <thead>
+                <tr>
+                  <th scope="col" abbr="Sıra">#</th>
+                  <th scope="col">Takım</th>
+                  <th scope="col" abbr="Oynanan">O</th>
+                  <th scope="col" abbr="Galibiyet">G</th>
+                  <th scope="col" abbr="Beraberlik">B</th>
+                  <th scope="col" abbr="Mağlubiyet">M</th>
+                  <th scope="col" abbr="Averaj">AV</th>
+                  <th scope="col" abbr="Puan">P</th>
+                </tr>
+              </thead>
+              <tbody id="standings-rows"></tbody>
+            </table>
+          </div>
+          <button type="button" class="table-toggle" id="standings-toggle" aria-controls="standings-rows" aria-expanded="false">Tüm takımları göster</button>
+          <div id="league-leaders" class="league-leaders" aria-label="Gol ve asist liderleri"></div>
+          <p class="muted rank-source">Puan tablosu: <a id="standings-source"></a> · Oyuncu verisi: <a id="leaders-source">FotMob</a> · Otomatik yenilenmez.</p>
+        </section>
+
+        <div data-block="news" id="haberler">
+          <div class="title"><h2>Haberler<span>.</span></h2></div>
+          <div class="topic-list" role="group" aria-label="Haber konusu"></div>
+          <div id="feed" class="center-card-list"></div>
+          <button type="button" class="table-toggle" id="news-more" aria-controls="feed" aria-expanded="false" hidden>Daha fazla haber</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAÇLAR ==================== -->
+    <section id="maclar" class="match-center center-page" aria-labelledby="center-title" hidden>
+      <div class="center-intro">
+        <h1 id="center-title">Maçlar</h1>
+        <p>Maçlar, puan durumu, liderler ve güncel gelişmeler.</p>
+      </div>
+      <div id="center-live-scores"></div>
+      <div class="center-competitions" role="group" aria-label="Turnuva seçimi">
+        <button type="button" data-center-league="all" aria-pressed="true">Tüm ligler</button>
+      </div>
+      <p class="center-data-caption" id="center-live-caption" role="status"></p>
+      <section class="center-feature" id="center-feature" tabindex="0" aria-label="Kaydırılabilir maç kartları"></section>
+      <div class="center-feature-controls" id="center-feature-controls" hidden>
+        <button type="button" id="center-score-prev" aria-controls="center-feature">Önceki</button>
+        <span id="center-score-position" aria-live="polite"></span>
+        <button type="button" id="center-score-next" aria-controls="center-feature">Sonraki</button>
+      </div>
+      <section class="center-panel" id="center-standings" aria-labelledby="center-standings-title">
+        <div class="center-panel-heading">
+          <h2 id="center-standings-title">Puan Durumu</h2>
+          <a id="center-table-source" hidden></a>
+        </div>
+        <p class="center-data-caption" id="center-table-caption" role="status"></p>
+        <div id="center-table-groups"></div>
+        <template id="center-table-template">
+          <table class="center-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Takım</th>
+                <th scope="col" abbr="Oynanan">O</th>
+                <th scope="col" abbr="Galibiyet">G</th>
+                <th scope="col" abbr="Beraberlik">B</th>
+                <th scope="col" abbr="Mağlubiyet">M</th>
+                <th scope="col" abbr="Averaj">AV</th>
+                <th scope="col" abbr="Puan">P</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </template>
+      </section>
+      <div class="center-leaders" id="center-leaders" aria-label="Gol ve asist krallığı"></div>
+      <section class="center-panel" id="center-fixtures" aria-labelledby="center-fixtures-title" data-original-language>
+        <div class="center-panel-heading">
+          <h2 id="center-fixtures-title">Gelecek maçlar</h2>
+          <a id="center-fixtures-source" hidden>FotMob</a>
+        </div>
+        <p class="center-data-caption" id="center-fixtures-status" role="status"></p>
+        <div id="center-fixture-days"></div>
+        <button class="center-data-more" id="center-fixtures-more" type="button" aria-controls="center-fixture-days" hidden></button>
+      </section>
+      <section class="center-latest" aria-labelledby="center-news-heading">
+        <div class="center-section-heading">
+          <h2 id="center-news-heading">Güncel Haberler</h2>
+          <a href="#haberler">Tümü <span aria-hidden="true">›</span></a>
+        </div>
+        <div id="center-news"></div>
+      </section>
+      <details class="center-more" id="center-all-matches">
+        <summary>Canlı skorlar, fikstür ve sonuçlar</summary>
+        <p class="muted" id="daily-updated">Yaklaşan maçların fikstürü</p>
+        <div class="filters" id="leagues" aria-label="Yaklaşan maç ligleri"></div>
+        <div id="scoreboard"></div>
+      </details>
+    </section>
+
+    <!-- ==================== ARŞİV & ARAMA ==================== -->
+    <section id="arsiv" class="center-page" aria-labelledby="archive-title" hidden>
+      <div class="center-intro">
+        <h1 id="archive-title">Arşiv</h1>
+        <p>Kaydettiğin haberler.</p>
+      </div>
+      <div id="saved" class="center-card-list"></div>
+    </section>
+
+    <section id="arama" class="center-page" aria-labelledby="search-title" hidden>
+      <div class="center-intro"><h1 id="search-title">Haber ara</h1></div>
+      <input type="search" id="query" placeholder="Başlık veya konu ara" aria-label="Başlık veya konu ara">
+      <div class="center-card-list" id="results"></div>
+    </section>
+
+    <!-- ==================== OYUNCULAR ==================== -->
+    <section id="oyuncular" class="center-page" aria-labelledby="players-title" hidden>
+      <div class="center-intro">
+        <h1 id="players-title">Oyuncular</h1>
+        <p>Trendyol Süper Lig · 2026/27</p>
+      </div>
+      <div class="league-rank center-panel">
+        <div class="center-panel-heading"><h2>Gol ve asist krallığı</h2></div>
+        <p class="muted rank-date">28 Kasım 2026 · Lig maçları</p>
+        <div class="rank-switch" role="group" aria-label="Sıralama türü">
+          <button data-rank="goals" aria-pressed="true">Gol krallığı</button>
+          <button data-rank="assists" aria-pressed="false">Asist krallığı</button>
+        </div>
+        <p class="muted rank-summary" id="rank-summary" aria-live="polite"></p>
+        <ol class="rank-list" id="rank-list" aria-label="Oyuncu sıralaması"></ol>
+        <p class="muted rank-source">İstatistik ve fotoğraflar: <a id="rank-source" href="https://www.fotmob.com/leagues/71/stats/super-lig">FotMob</a>. Eşit gol veya asist sayısında sıra paylaşılır.</p>
+      </div>
+
+      <details class="scout-example">
+        <summary>Örnek scout raporunu aç</summary>
+        <div class="player-profile">
+          <small>ÖRNEK SCOUT RAPORU</small>
+          <h2>Deniz Kaya</h2>
+          <p class="muted">Kurgusal oyuncu · Merkez orta saha</p>
+          <p>Her puanın dayanağını görmek için özelliğe dokun. Aşağıdaki maçlar, gözlemler ve puanlar örnektir.</p>
+          <div class="player-attributes">
+            <details>
+              <summary><span>Pas</span><strong>16 <small>/ 20</small></strong></summary>
+              <div>
+                <p><b>Veri örneği:</b> 6 maçta 28 hat kıran pas denemesinin 19’u isabetli.</p>
+                <p><b>Video gözlemi:</b> Baskı altında yakın oyuncuya dönmek yerine iki hat arasındaki takım arkadaşını arıyor.</p>
+                <p class="muted">Güven: Orta · 6 tam maç · 540 dakika · Örnek lig örneklemi</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>İlk kontrol</span><strong>14 <small>/ 20</small></strong></summary>
+              <div>
+                <p><b>Video gözlemi:</b> Yerden gelen paslarda ilk dokunuşuyla yönünü değiştirebiliyor. Sırtı dönükken sert paslarda topu ayağından açabiliyor.</p>
+                <p class="muted">Güven: Orta · Aynı 6 maç · Nitel gözlem</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>Karar alma</span><strong>13 <small>/ 20</small></strong></summary>
+              <div>
+                <p><b>Video gözlemi:</b> Pas almadan önce omuz kontrolü yapıyor. Hızlı geçişlerde bazen açık kanat yerine kalabalık merkezi zorluyor.</p>
+                <p class="muted">Güven: Düşük · Aynı 6 maç · Yorum payı yüksek</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>Hızlanma</span><strong>—</strong></summary>
+              <div>
+                <p>Kısa mesafe takip verisi olmadığı için puan verilmedi.</p>
+              </div>
+            </details>
+          </div>
+          <p class="muted">Puanlar oyuncunun pozisyonuna göre yorumlanır. 1–20 ölçeği burada değerlendirme biçimini göstermek için kullanılır.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== ŞAMPİYONLAR LİGİ ==================== -->
+    <section id="sampiyonlar-ligi" aria-labelledby="ucl-title" hidden>
+      <div class="ucl-banner">
+        <img src="assets/images/ucl-starball.svg" width="100" height="100" alt="UEFA Şampiyonlar Ligi yıldız topu logosu">
+        <div>
+          <small>UEFA · 2026/27</small>
+          <h1 id="ucl-title">Şampiyonlar Ligi<span>.</span></h1>
+        </div>
+      </div>
+      <div class="ucl-jump">
+        <a href="#ucl-puan">Puan durumu</a>
+        <a href="#ucl-program">Maç programı</a>
+        <a href="#ucl-liderler">Gol ve asist krallığı</a>
+      </div>
+      <details class="ucl-table" id="ucl-puan">
+        <summary>Puan durumu <small>36 takım · 5. hafta</small></summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" aria-label="Sıra">#</th>
+              <th scope="col">Takım</th>
+              <th scope="col" aria-label="Oynanan">O</th>
+              <th scope="col" aria-label="Averaj">AV</th>
+              <th scope="col" aria-label="Puan">P</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="direct"><td>1</td><th scope="row"><img src="assets/club-logos/8633.png" width="18" height="18" loading="lazy" alt="">Real Madrid</th><td>5</td><td>+10</td><td>15</td></tr>
+            <tr class="direct"><td>2</td><th scope="row"><img src="assets/club-logos/9847.png" width="18" height="18" loading="lazy" alt="">Paris Saint-Germain</th><td>5</td><td>+15</td><td>13</td></tr>
+            <tr class="direct"><td>3</td><th scope="row"><img src="assets/club-logos/10171.png" width="18" height="18" loading="lazy" alt="">Como</th><td>5</td><td>+14</td><td>12</td></tr>
+            <tr class="direct"><td>4</td><th scope="row"><img src="assets/club-logos/8634.png" width="18" height="18" loading="lazy" alt="">Barcelona</th><td>5</td><td>+11</td><td>12</td></tr>
+            <tr class="direct"><td>5</td><th scope="row"><img src="assets/club-logos/8650.png" width="18" height="18" loading="lazy" alt="">Liverpool</th><td>5</td><td>+7</td><td>12</td></tr>
+            <tr class="direct"><td>6</td><th scope="row"><img src="assets/club-logos/8603.png" width="18" height="18" loading="lazy" alt="">Real Betis</th><td>5</td><td>+4</td><td>12</td></tr>
+            <tr class="direct"><td>7</td><th scope="row"><img src="assets/club-logos/9825.png" width="18" height="18" loading="lazy" alt="">Arsenal</th><td>5</td><td>+5</td><td>11</td></tr>
+            <tr class="direct"><td>8</td><th scope="row"><img src="assets/club-logos/8456.png" width="18" height="18" loading="lazy" alt="">Manchester City</th><td>5</td><td>+5</td><td>10</td></tr>
+            <tr class="playoff"><td>9</td><th scope="row"><img src="assets/club-logos/9768.png" width="18" height="18" loading="lazy" alt="">Sporting CP</th><td>5</td><td>+4</td><td>10</td></tr>
+            <tr class="playoff"><td>10</td><th scope="row"><img src="assets/club-logos/9789.png" width="18" height="18" loading="lazy" alt="">Borussia Dortmund</th><td>5</td><td>+2</td><td>10</td></tr>
+            <tr class="playoff"><td>11</td><th scope="row"><img src="assets/club-logos/10252.png" width="18" height="18" loading="lazy" alt="">Aston Villa</th><td>5</td><td>+5</td><td>9</td></tr>
+            <tr class="playoff"><td>12</td><th scope="row"><img src="assets/club-logos/8636.png" width="18" height="18" loading="lazy" alt="">Inter</th><td>5</td><td>+4</td><td>9</td></tr>
+            <tr class="playoff"><td>13</td><th scope="row"><img src="assets/club-logos/8342.png" width="18" height="18" loading="lazy" alt="">Club Brugge</th><td>5</td><td>+1</td><td>9</td></tr>
+            <tr class="playoff"><td>14</td><th scope="row"><img src="assets/club-logos/8637.png" width="18" height="18" loading="lazy" alt="">Galatasaray</th><td>5</td><td>0</td><td>9</td></tr>
+            <tr class="playoff"><td>15</td><th scope="row"><img src="assets/club-logos/9823.png" width="18" height="18" loading="lazy" alt="">Bayern München</th><td>5</td><td>+6</td><td>8</td></tr>
+            <tr class="playoff"><td>16</td><th scope="row"><img src="assets/club-logos/8695.png" width="18" height="18" loading="lazy" alt="">Fenerbahçe</th><td>5</td><td>-4</td><td>8</td></tr>
+            <tr class="playoff"><td>17</td><th scope="row"><img src="assets/club-logos/10269.png" width="18" height="18" loading="lazy" alt="">VfB Stuttgart</th><td>5</td><td>+1</td><td>7</td></tr>
+            <tr class="playoff"><td>18</td><th scope="row"><img src="assets/club-logos/9906.png" width="18" height="18" loading="lazy" alt="">Atlético Madrid</th><td>5</td><td>+1</td><td>7</td></tr>
+            <tr class="playoff"><td>19</td><th scope="row"><img src="assets/club-logos/10260.png" width="18" height="18" loading="lazy" alt="">Manchester United</th><td>5</td><td>0</td><td>7</td></tr>
+            <tr class="playoff"><td>20</td><th scope="row"><img src="assets/club-logos/8402.png" width="18" height="18" loading="lazy" alt="">Bodø/Glimt</th><td>5</td><td>-4</td><td>7</td></tr>
+            <tr class="playoff"><td>21</td><th scope="row"><img src="assets/club-logos/9977.png" width="18" height="18" loading="lazy" alt="">LASK</th><td>5</td><td>0</td><td>6</td></tr>
+            <tr class="playoff"><td>22</td><th scope="row"><img src="assets/club-logos/9773.png" width="18" height="18" loading="lazy" alt="">FC Porto</th><td>5</td><td>0</td><td>6</td></tr>
+            <tr class="playoff"><td>23</td><th scope="row"><img src="assets/club-logos/178475.png" width="18" height="18" loading="lazy" alt="">RB Leipzig</th><td>5</td><td>-4</td><td>6</td></tr>
+            <tr class="playoff"><td>24</td><th scope="row"><img src="assets/club-logos/10205.png" width="18" height="18" loading="lazy" alt="">Villarreal</th><td>5</td><td>-5</td><td>6</td></tr>
+            <tr class=""><td>25</td><th scope="row"><img src="assets/club-logos/8686.png" width="18" height="18" loading="lazy" alt="">Roma</th><td>5</td><td>+2</td><td>5</td></tr>
+            <tr class=""><td>26</td><th scope="row"><img src="assets/club-logos/9728.png" width="18" height="18" loading="lazy" alt="">Shakhtar Donetsk</th><td>5</td><td>-1</td><td>4</td></tr>
+            <tr class=""><td>27</td><th scope="row"><img src="assets/club-logos/8478.png" width="18" height="18" loading="lazy" alt="">Viking</th><td>5</td><td>-3</td><td>4</td></tr>
+            <tr class=""><td>28</td><th scope="row"><img src="assets/club-logos/9875.png" width="18" height="18" loading="lazy" alt="">Napoli</th><td>5</td><td>-5</td><td>4</td></tr>
+            <tr class=""><td>29</td><th scope="row"><img src="assets/club-logos/8639.png" width="18" height="18" loading="lazy" alt="">Lille</th><td>5</td><td>-5</td><td>4</td></tr>
+            <tr class=""><td>30</td><th scope="row"><img src="assets/club-logos/8640.png" width="18" height="18" loading="lazy" alt="">PSV Eindhoven</th><td>5</td><td>-5</td><td>4</td></tr>
+            <tr class=""><td>31</td><th scope="row"><img src="assets/club-logos/8563.png" width="18" height="18" loading="lazy" alt="">AEK Atina</th><td>5</td><td>-7</td><td>3</td></tr>
+            <tr class=""><td>32</td><th scope="row"><img src="assets/club-logos/10235.png" width="18" height="18" loading="lazy" alt="">Feyenoord</th><td>5</td><td>-8</td><td>3</td></tr>
+            <tr class=""><td>33</td><th scope="row"><img src="assets/club-logos/951893.png" width="18" height="18" loading="lazy" alt="">Sabah FK</th><td>5</td><td>-9</td><td>3</td></tr>
+            <tr class=""><td>34</td><th scope="row"><img src="assets/club-logos/8588.png" width="18" height="18" loading="lazy" alt="">Lens</th><td>5</td><td>-14</td><td>3</td></tr>
+            <tr class=""><td>35</td><th scope="row"><img src="assets/club-logos/7787.png" width="18" height="18" loading="lazy" alt="">Slavia Prag</th><td>5</td><td>-5</td><td>1</td></tr>
+            <tr class=""><td>36</td><th scope="row"><img src="assets/club-logos/6019.png" width="18" height="18" loading="lazy" alt="">Slovan Bratislava</th><td>5</td><td>-18</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>İlk 8 doğrudan son 16’ya, 9–24 arası play-off’a gider. <a href="https://www.uefa.com/uefachampionsleague/standings/">UEFA tablosu</a></p>
+      </details>
+      <h3 id="ucl-program">Maç programı</h3>
+      <p class="muted ucl-note">Lig aşaması · Tüm saatler TSİ</p>
+      <div class="rank-switch ucl-week-tabs" id="ucl-weeks" role="group" aria-label="Maç haftası"></div>
+      <div id="ucl-games"></div>
+      <h3 id="ucl-liderler">Gol ve asist krallığı</h3>
+      <p class="muted ucl-note">5. maç haftası sonrası · 25 Kasım 2026</p>
+      <div id="ucl-leaders" class="league-leaders"></div>
+      <p class="muted rank-source">Kaynak: <a href="https://www.uefa.com/uefachampionsleague/fixtures-results/">UEFA maç programı</a> · <a href="https://www.uefa.com/uefachampionsleague/news/02a9-218f8e669a0a-debba167a199-1000--champions-league-top-scorer-nicolo-tresoldi/">UEFA gol ve asist verileri</a> · Fotoğraflar: FotMob</p>
+    </section>
+
+    <!-- ==================== DERBİ ==================== -->
+    <section id="derbi" aria-labelledby="derby-title" hidden>
+      <a class="derby-back" href="#maclar">← Maçlar</a>
+      <div class="derby-cover">
+        <div>
+          <p>Süper Lig · Maç önü</p>
+          <h1 id="derby-title">Beşiktaş <span>–</span> Galatasaray</h1>
+          <p><time datetime="2026-11-30T21:00:00+03:00">30 Kasım Pazartesi · 21.00 TSİ</time></p>
+          <p>Tüpraş Stadyumu</p>
+        </div>
+      </div>
+      <section class="derby-panel" aria-labelledby="derby-stats">
+        <h2 id="derby-stats">Derbi öncesi istatistikler</h2>
+        <table class="derby-table">
+          <caption>2026/27 Süper Lig · İki takımın ilk 12 maçı</caption>
+          <thead>
+            <tr>
+              <th scope="col">İstatistik</th>
+              <th scope="col">Beşiktaş</th>
+              <th scope="col">Galatasaray</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Puan</th><td>25</td><td>31</td></tr>
+            <tr><th scope="row">Galibiyet</th><td>8</td><td>10</td></tr>
+            <tr><th scope="row">Beraberlik</th><td>1</td><td>1</td></tr>
+            <tr><th scope="row">Mağlubiyet</th><td>3</td><td>1</td></tr>
+            <tr><th scope="row">Atılan gol</th><td>27</td><td>29</td></tr>
+            <tr><th scope="row">Yenilen gol</th><td>14</td><td>16</td></tr>
+          </tbody>
+        </table>
+        <a class="derby-source" href="https://www.tff.org/Default.aspx?pageID=198">TFF · Fikstür ve puan durumu ↗</a>
+      </section>
+      <div class="derby-predictions">
+        <section class="derby-panel" aria-labelledby="derby-ai">
+          <h2 id="derby-ai">Yapay zekâ tahmini</h2>
+          <p>Beşiktaş modelde az farkla önde. Galatasaray ligde daha fazla maç kazanıp daha çok gol attı. Beşiktaş’ın daha az gol yemesi ve modelin saha avantajı varsayımı dengeyi ev sahibine çeviriyor.</p>
+          <div class="derby-chart">
+            <div class="derby-pie" style="--first:43%;--second:65%" aria-hidden="true"></div>
+            <ul class="derby-legend">
+              <li class="derby-home"><span>Beşiktaş</span><strong>%43</strong></li>
+              <li class="derby-draw"><span>Beraberlik</span><strong>%22</strong></li>
+              <li class="derby-away"><span>Galatasaray</span><strong>%35</strong></li>
+            </ul>
+          </div>
+          <details class="derby-method">
+            <summary>Bu tahmin nasıl hesaplandı?</summary>
+            <p>İlk 12 lig maçındaki gol ortalamaları kullanıldı. Her takım için kendi attığı ve rakibinin yediği gol ortalaması eşit ağırlıkla alındı. Bu değerler ev sahibi için %6 artırıldı, deplasman takımı için %6 azaltıldı. Üç sonuç Poisson modeliyle hesaplandı. %6 model varsayımıdır. Kadrolar, sakatlıklar ve son maç formu hesaba katılmadı.</p>
+          </details>
+        </section>
+        <section class="derby-panel" aria-labelledby="derby-fans">
+          <h2 id="derby-fans">Taraftar tahmini</h2>
+          <p id="derby-vote-count" role="status">Taraftar oyları yükleniyor…</p>
+          <div class="derby-chart">
+            <div class="derby-pie derby-empty" id="derby-vote-pie" aria-hidden="true"></div>
+            <ul class="derby-legend">
+              <li class="derby-home"><span>Beşiktaş</span><strong data-vote-percent="home">—</strong></li>
+              <li class="derby-draw"><span>Beraberlik</span><strong data-vote-percent="draw">—</strong></li>
+              <li class="derby-away"><span>Galatasaray</span><strong data-vote-percent="away">—</strong></li>
+            </ul>
+          </div>
+          <fieldset id="derby-vote-buttons" class="derby-vote-buttons" disabled>
+            <legend>Sence maç nasıl biter?</legend>
+            <button type="button" data-derby-vote="home" aria-pressed="false">Beşiktaş</button>
+            <button type="button" data-derby-vote="draw" aria-pressed="false">Beraberlik</button>
+            <button type="button" data-derby-vote="away" aria-pressed="false">Galatasaray</button>
+          </fieldset>
+          <p class="derby-feedback" id="derby-vote-feedback" role="status">Oyunu maç başlayana kadar değiştirebilirsin.</p>
+        </section>
+      </div>
+      <section class="derby-panel" aria-labelledby="derby-chat">
+        <h2 id="derby-chat">Tribünün sesi</h2>
+        <p>Skor tahminini veya maçla ilgili düşünceni paylaş.</p>
+        <form id="derby-post-form">
+          <fieldset id="derby-post-fields" disabled>
+            <label for="derby-nickname">Takma ad <span>(isteğe bağlı)</span></label>
+            <input id="derby-nickname" name="nickname" maxlength="24" placeholder="Taraftar" autocomplete="off">
+            <label for="derby-comment">Yorumun</label>
+            <textarea id="derby-comment" name="body" maxlength="280" rows="3" required></textarea>
+            <div class="derby-compose"><span id="derby-count">0 / 280</span><button type="submit">Paylaş</button></div>
+          </fieldset>
+          <p class="derby-feedback" id="derby-post-feedback" role="status"></p>
+        </form>
+        <button type="button" id="derby-refresh">Oyları ve yorumları yenile</button>
+        <ol id="derby-posts" class="derby-posts" aria-label="Taraftar yorumları"></ol>
+      </section>
+    </section>
+
+    <!-- ==================== BASKETBOL ==================== -->
+    <section id="basketbol" class="center-page" aria-labelledby="basketball-title" hidden>
+      <div class="center-intro"><h1 id="basketball-title">Basketbol</h1></div>
+      <div class="basketball-views" role="group" aria-label="Basketbol bölümleri">
+        <button type="button" data-basketball-view="live" aria-pressed="true">Canlı Skorlar</button>
+        <button type="button" data-basketball-view="standings" aria-pressed="false">Puan Durumu</button>
+        <button type="button" data-basketball-view="results" aria-pressed="false">Sonuçlar</button>
+        <button type="button" data-basketball-view="fixtures" aria-pressed="false">Fikstür</button>
+        <button type="button" data-basketball-view="news" aria-pressed="false">Haberler</button>
+      </div>
+      <section id="basketball-live" class="basketball-panel" aria-label="Canlı Skorlar">
+        <p id="basketball-live-status" class="basketball-status" role="status">Canlı skorlar yükleniyor…</p>
+        <div id="basketball-live-games"></div>
+      </section>
+      <div id="basketball-matches" hidden>
+        <div class="basketball-leagues" role="group" aria-label="Basketbol ligleri">
+          <button type="button" data-basketball-league="bsl" aria-pressed="true">Basketbol Süper Ligi</button>
+          <button type="button" data-basketball-league="euroleague" aria-pressed="false">EuroLeague</button>
+          <button type="button" data-basketball-league="nba" aria-pressed="false">NBA</button>
+        </div>
+        <div class="basketball-panel">
+          <div class="basketball-panel-heading">
+            <h2 id="basketball-league-title">Basketbol Süper Ligi</h2>
+            <span id="basketball-timezone" hidden>Saatler TSİ</span>
+          </div>
+          <p id="basketball-status" class="basketball-status" role="status"></p>
+          <div id="basketball-standings" class="basketball-standings" hidden></div>
+          <div id="basketball-games"></div>
+          <button type="button" id="basketball-more" hidden>Daha fazla göster</button>
+          <div class="basketball-panel-footer">
+            <button type="button" id="basketball-retry" hidden>Yeniden dene</button>
+            <a id="basketball-source" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+        </div>
+      </div>
+      <div id="basketball-news" class="center-card-list" hidden></div>
+    </section>
+  </main>
+
+  <!-- ==================== ALT MENÜ ==================== -->
+  <nav class="main-navigation" aria-label="Alt menü">
+    <a href="#kesfet" data-icon="home">Keşfet</a>
+    <a href="#maclar" data-icon="pitch">Futbol</a>
+    <a href="#basketbol" data-icon="basketball">Basketbol</a>
+    <a href="#oyuncular" data-icon="scout">Oyuncular</a>
+    <a href="#arsiv" data-icon="save"><span>Arşiv</span></a>
+  </nav>
+
+  <!-- ==================== MODALLAR & BİLDİRİMLER ==================== -->
+  <dialog>
+    <button class="close" aria-label="Kapat">✕</button>
+    <div id="detail"></div>
+  </dialog>
+
+  <svg class="story-photo-effects" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="story-photo-detail" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -.07 0 -.07 1.28 -.07 0 -.07 0" edgeMode="duplicate" preserveAlpha="true"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <dialog id="player-story" aria-labelledby="player-story-headline">
+    <div class="story-viewer">
+      <div class="story-viewer-top">
+        <div class="story-steps" id="story-steps" aria-hidden="true"></div>
+        <button type="button" autofocus class="story-dismiss" aria-label="Hikâyeyi kapat">✕</button>
+      </div>
+      <div class="story-hero-art"><img id="player-story-photo" alt="" width="192" height="192"></div>
+      <div class="story-viewer-body" aria-live="polite">
+        <p class="story-edition" id="player-story-edition"></p>
+        <h2 id="player-story-headline"></h2>
+        <p id="player-story-summary"></p>
+        <section id="story-continuation" aria-labelledby="story-continuation-title" hidden>
+          <h3 id="story-continuation-title">Haberin devamı</h3>
+          <div id="story-continuation-copy"></div>
+        </section>
+        <a id="story-photo-credit" class="story-photo-credit" hidden></a>
+        <a id="player-story-source" hidden>Kaynağa git</a>
+      </div>
+      <div class="story-viewer-controls">
+        <button type="button" id="story-previous">Önceki</button>
+        <span id="story-position"></span>
+        <button type="button" id="story-next">Sonraki</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="bulletin-dialog" aria-labelledby="bulletin-title">
+    <div class="bulletin-dialog-head">
+      <div><h2 id="bulletin-title">Futbol bülteni</h2><p id="bulletin-dialog-date"></p></div>
+      <form method="dialog"><button type="submit" aria-label="Bülteni kapat" autofocus>✕</button></form>
+    </div>
+    <div id="bulletin-detail"></div>
+  </dialog>
+
+  <dialog id="fixture-history" aria-labelledby="fixture-history-title" data-original-language>
+    <header class="fixture-history-head">
+      <div><p id="fixture-history-league"></p><h2 id="fixture-history-title"></h2></div>
+      <form method="dialog"><button id="fixture-history-close" type="submit" aria-label="Kapat" autofocus>×</button></form>
+    </header>
+    <div id="fixture-history-content"></div>
+  </dialog>
+
+  <dialog id="live-match-detail" aria-labelledby="live-match-title">
+    <div class="live-match-detail-head">
+      <h2 id="live-match-title">Maç detayı</h2>
+      <form method="dialog"><button type="submit" autofocus aria-label="Maç detayını kapat">✕</button></form>
+    </div>
+    <div id="live-match-score" class="live-match-score"></div>
+    <div id="live-match-venue" class="live-match-caption"></div>
+    <div id="live-match-tabs" class="live-scores-filters" role="group" aria-label="Maç detayını filtrele">
+      <button type="button" data-detail="stats" aria-pressed="true">İstatistik</button>
+      <button type="button" data-detail="events" aria-pressed="false">Olaylar</button>
+      <button type="button" data-detail="lineups" aria-pressed="false">Kadrolar</button>
+    </div>
+    <div id="live-match-panel"></div>
+    <div class="live-match-detail-footer">
+      <span id="live-match-status" role="status"></span>
+      <a id="live-match-source">ESPN maç kaynağı ↗</a>
+    </div>
+  </dialog>
+
+  <aside id="goal-alert" class="goal-alert" hidden>
+    <div class="goal-alert-copy" role="status" aria-atomic="true">
+      <strong id="goal-alert-label"></strong>
+      <span id="goal-alert-score"></span>
+    </div>
+    <button id="goal-alert-close" type="button" aria-label="Gol bildirimini kapat">×</button>
+  </aside>
+
+  <!-- ==================== SCRIPTLER ==================== -->
+  <script src="js/daily-edition.js"></script>
+  <script src="js/bulletin-clubs.js"></script>
+  <script src="js/story-hd-photos.js"></script>
+  <script src="js/source-headline-photos.js"></script>
+  <script src="js/match-form.js"></script>
+  <script src="js/daily-home.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/player-stories.js" defer></script>
+  <script src="js/rankings.js" defer></script>
+  <script src="js/standings.js" defer></script>
+  <script src="js/champions-league.js" defer></script>
+  <script src="js/headline-gallery.js" defer></script>
+  <script src="js/derby.js" defer></script>
+  <script src="js/bulletin.js" defer></script>
+  <script src="js/match-center.js" defer></script>
+  <script src="js/derby-countdown.js" defer></script>
+  <script src="js/goal-alerts.js" defer></script>
+  <script src="js/live-scores.js" defer></script>
+  <script src="js/english-copy.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/basketball.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+﻿{
+  "name": "TRİBÜN · Futbol",
+  "short_name": "TRİBÜN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#06101e",
+  "theme_color": "#06101e"
+}

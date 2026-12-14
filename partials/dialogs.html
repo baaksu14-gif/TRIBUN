@@ -1,0 +1,82 @@
+﻿<!-- ==================== MODALLAR & BİLDİRİMLER ==================== -->
+  <dialog>
+    <button class="close" aria-label="Kapat">✕</button>
+    <div id="detail"></div>
+  </dialog>
+
+  <svg class="story-photo-effects" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="story-photo-detail" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -.07 0 -.07 1.28 -.07 0 -.07 0" edgeMode="duplicate" preserveAlpha="true"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <dialog id="player-story" aria-labelledby="player-story-headline">
+    <div class="story-viewer">
+      <div class="story-viewer-top">
+        <div class="story-steps" id="story-steps" aria-hidden="true"></div>
+        <button type="button" autofocus class="story-dismiss" aria-label="Hikâyeyi kapat">✕</button>
+      </div>
+      <div class="story-hero-art"><img id="player-story-photo" alt="" width="192" height="192"></div>
+      <div class="story-viewer-body" aria-live="polite">
+        <p class="story-edition" id="player-story-edition"></p>
+        <h2 id="player-story-headline"></h2>
+        <p id="player-story-summary"></p>
+        <section id="story-continuation" aria-labelledby="story-continuation-title" hidden>
+          <h3 id="story-continuation-title">Haberin devamı</h3>
+          <div id="story-continuation-copy"></div>
+        </section>
+        <a id="story-photo-credit" class="story-photo-credit" hidden></a>
+        <a id="player-story-source" hidden>Kaynağa git</a>
+      </div>
+      <div class="story-viewer-controls">
+        <button type="button" id="story-previous">Önceki</button>
+        <span id="story-position"></span>
+        <button type="button" id="story-next">Sonraki</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="bulletin-dialog" aria-labelledby="bulletin-title">
+    <div class="bulletin-dialog-head">
+      <div><h2 id="bulletin-title">Futbol bülteni</h2><p id="bulletin-dialog-date"></p></div>
+      <form method="dialog"><button type="submit" aria-label="Bülteni kapat" autofocus>✕</button></form>
+    </div>
+    <div id="bulletin-detail"></div>
+  </dialog>
+
+  <dialog id="fixture-history" aria-labelledby="fixture-history-title" data-original-language>
+    <header class="fixture-history-head">
+      <div><p id="fixture-history-league"></p><h2 id="fixture-history-title"></h2></div>
+      <form method="dialog"><button id="fixture-history-close" type="submit" aria-label="Kapat" autofocus>×</button></form>
+    </header>
+    <div id="fixture-history-content"></div>
+  </dialog>
+
+  <dialog id="live-match-detail" aria-labelledby="live-match-title">
+    <div class="live-match-detail-head">
+      <h2 id="live-match-title">Maç detayı</h2>
+      <form method="dialog"><button type="submit" autofocus aria-label="Maç detayını kapat">✕</button></form>
+    </div>
+    <div id="live-match-score" class="live-match-score"></div>
+    <div id="live-match-venue" class="live-match-caption"></div>
+    <div id="live-match-tabs" class="live-scores-filters" role="group" aria-label="Maç detayını filtrele">
+      <button type="button" data-detail="stats" aria-pressed="true">İstatistik</button>
+      <button type="button" data-detail="events" aria-pressed="false">Olaylar</button>
+      <button type="button" data-detail="lineups" aria-pressed="false">Kadrolar</button>
+    </div>
+    <div id="live-match-panel"></div>
+    <div class="live-match-detail-footer">
+      <span id="live-match-status" role="status"></span>
+      <a id="live-match-source">ESPN maç kaynağı ↗</a>
+    </div>
+  </dialog>
+
+  <aside id="goal-alert" class="goal-alert" hidden>
+    <div class="goal-alert-copy" role="status" aria-atomic="true">
+      <strong id="goal-alert-label"></strong>
+      <span id="goal-alert-score"></span>
+    </div>
+    <button id="goal-alert-close" type="button" aria-label="Gol bildirimini kapat">×</button>
+  </aside>
