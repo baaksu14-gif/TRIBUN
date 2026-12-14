@@ -1,20 +1,20 @@
 ﻿/* TRİBÜN — style.css
- * Ana tema, koyu stadyum arka planı, header, tipografi ve genel yerleşim
+ * Orijinal koyu stadyum arka planı, header, tipografi ve genel yerleşim
  */
 
 :root {
-  --bg: #06101e;
-  --bg-elevated: #0b1829;
-  --bg-card: #0f2036;
-  --border: rgba(255, 255, 255, 0.1);
+  --bg: #050d1a;
+  --bg-elevated: #0a1628;
+  --bg-card: #0e1e34;
+  --border: rgba(255, 255, 255, 0.09);
   --text: #f8fafc;
   --text-muted: #94a3b8;
-  --accent: #67e8f9;
-  --accent-strong: #22d3ee;
-  --win: #22c55e;
-  --draw: #eab308;
+  --accent: #7dd3fc;
+  --accent-strong: #38bdf8;
+  --win: #4ade80;
+  --draw: #facc15;
   --loss: #f87171;
-  --radius: 16px;
+  --radius: 14px;
 }
 
 *,
@@ -30,11 +30,12 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 70% 40% at 75% 0%, rgba(56, 189, 248, 0.12), transparent 70%),
-    radial-gradient(ellipse 50% 30% at 20% 10%, rgba(15, 32, 54, 0.8), transparent 70%);
+    radial-gradient(ellipse 65% 38% at 78% -5%, rgba(148, 197, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 40% 25% at 88% 8%, rgba(255, 255, 255, 0.06), transparent 60%),
+    linear-gradient(180deg, #071222 0%, #050d1a 45%, #040a14 100%);
   color: var(--text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -58,20 +59,19 @@ header {
   position: sticky;
   top: 0;
   z-index: 30;
-  max-width: 1120px;
+  max-width: 980px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  background: rgba(6, 16, 30, 0.75);
-  backdrop-filter: blur(14px);
+  gap: 0.7rem;
+  padding: 1rem 1.25rem 0.75rem;
+  background: transparent;
 }
 
 .brand {
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   font-weight: 900;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: #ffffff;
   margin-right: auto;
 }
@@ -87,7 +87,7 @@ header {
 .language-switch {
   display: inline-flex;
   align-items: center;
-  background: rgba(15, 32, 54, 0.9);
+  background: rgba(12, 24, 42, 0.9);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.2rem;
@@ -99,30 +99,35 @@ header {
   color: var(--text-muted);
   border: 0;
   border-radius: 999px;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.78rem;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .language-switch button[aria-pressed="true"] {
   background: var(--accent);
-  color: #06101e;
+  color: #050d1a;
 }
 
 #search,
 #center-bulletin {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
-  background: rgba(15, 32, 54, 0.85);
+  background: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   position: relative;
+}
+
+#search:hover,
+#center-bulletin:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 #search::before {
@@ -144,15 +149,15 @@ header {
 }
 
 #center-bulletin svg {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
 }
 
 #center-bulletin::after {
   content: "";
   position: absolute;
-  top: 7px;
-  right: 8px;
+  top: 6px;
+  right: 7px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -161,16 +166,17 @@ header {
 
 /* Main */
 main {
-  max-width: 1120px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 1rem 1.25rem 6rem;
+  padding: 0.5rem 1.25rem 5.5rem;
 }
 
 .center-intro h1 {
-  margin: 0.5rem 0 0.35rem;
-  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  margin: 0.75rem 0 0.35rem;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: #ffffff;
 }
 
 .center-intro p,
@@ -188,9 +194,13 @@ main {
 .basketball-views,
 .basketball-leagues {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: 0.5rem;
-  margin: 1.15rem 0;
+  margin: 1.1rem 0 0.65rem;
+  padding-bottom: 0.45rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
 .night-jumps a,
@@ -199,84 +209,36 @@ main {
 .live-scores-filters button,
 .basketball-views button,
 .basketball-leagues button {
-  background: rgba(15, 32, 54, 0.85);
+  flex: 0 0 auto;
+  background: rgba(14, 30, 52, 0.85);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.5rem 1rem;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
 }
 
 .night-jumps a[aria-current="location"],
 button[aria-pressed="true"] {
   background: var(--accent);
-  color: #06101e;
+  color: #050d1a;
   border-color: var(--accent);
+  font-weight: 700;
 }
 
-/* Panels & Cards */
+/* Panels & Tables */
 .center-panel,
 .live-scores,
 .derby-panel,
 .basketball-panel {
-  background: linear-gradient(180deg, rgba(15, 32, 54, 0.9), rgba(11, 24, 41, 0.95));
+  background: linear-gradient(180deg, rgba(14, 30, 52, 0.9), rgba(9, 20, 36, 0.95));
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.15rem 1.25rem;
   margin: 1rem 0;
-}
-
-.stadium-feature {
-  margin: 0;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.stadium-feature-link {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.stadium-overlay {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 1rem 1.25rem;
-}
-
-.stadium-feature figcaption {
-  padding: 0.65rem 1.25rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.rank-shortcut {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.85rem 1rem;
-  margin: 0.75rem 0;
-  color: var(--text);
 }
 
 table {
@@ -308,7 +270,7 @@ th[scope="row"] {
   z-index: 40;
   display: flex;
   justify-content: space-around;
-  background: rgba(6, 16, 30, 0.92);
+  background: rgba(5, 13, 26, 0.92);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
   padding: 0.65rem 0.5rem;
@@ -316,10 +278,9 @@ th[scope="row"] {
 
 .main-navigation a {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   padding: 0.35rem 0.75rem;
-  border-radius: 999px;
 }
 
 .main-navigation a.active,
@@ -328,7 +289,6 @@ th[scope="row"] {
   text-decoration: none;
 }
 
-/* Dialogs */
 dialog {
   background: var(--bg-elevated);
   color: var(--text);

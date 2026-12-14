@@ -14,7 +14,7 @@
   ];
 
   function showSection(targetId) {
-    const id = PAGE_IDS.includes(targetId) ? targetId : "kesfet";
+    const id = PAGE_IDS.includes(targetId) ? targetId : "maclar";
     PAGE_IDS.forEach((pageId) => {
       const el = document.getElementById(pageId);
       if (el) el.hidden = pageId !== id;
@@ -36,7 +36,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const initial = window.location.hash.replace("#", "");
-    showSection(PAGE_IDS.includes(initial) ? initial : "kesfet");
+    showSection(PAGE_IDS.includes(initial) ? initial : "maclar");
 
     window.addEventListener("hashchange", handleHashChange);
 
