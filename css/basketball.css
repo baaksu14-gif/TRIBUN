@@ -1,5 +1,65 @@
 ﻿/* TRİBÜN — basketball.css
- * Basketbol bölümü ve lig filtre stilleri
- * İleride geliştirilmek üzere modüler stil dosyası.
+ * Basketbol bölümü, lig filtreleri ve maç/puan kartları
  */
 
+.basketball-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.basketball-panel-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.basketball-status {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0.35rem 0 0.75rem;
+}
+
+#basketball-live-games,
+#basketball-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+.bball-card {
+  background: rgba(5, 13, 26, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.bball-card-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.bball-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.bball-team {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bball-team img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
